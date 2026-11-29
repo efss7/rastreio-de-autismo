@@ -412,8 +412,8 @@ const recomendacoes = computed(() => {
         'Encaminhar IMEDIATAMENTE para avaliação diagnóstica e terapêutica multidisciplinar.',
         'Não aguardar para "ver se melhora", pois a intervenção precoce é crucial no TEA. Iniciar intervenção precoce o mais rápido possível.',
         'É importante manter acompanhamento longitudinal e atenção aos marcos do desenvolvimento, que devem ser registrados na caderneta da criança. Procurar orientação especializada se surgirem novas preocupações.',
-        'Sugere-se a consulta do Guia de Vigilância dos Domínios do Neurodesenvolvimento e Sinais de Risco para o Transtorno do Espectro Autista (TEA) (Anexo I).',
-        'Sugere-se a utilização do modelo de Projeto Terapêutico Singular (PTS) – para Criança com Alto Risco para TEA (Anexo II).',
+        'Sugere-se a consulta do Guia Prático para o Cuidado do Neurodesenvolvimento na Atenção Primária à Saúde (material de apoio em PDF).',
+        'Sugere-se a utilização do modelo de Projeto Terapêutico Singular (PTS) – para Criança com Alto Risco para TEA (material de apoio em PDF).',
         'Documentar todos os comportamentos observados para auxiliar na avaliação diagnóstica.'
       ]
     default:
