@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "materiais": "curl -fsSL -o public/materiais/material-1.pdf https://docs.google.com/document/d/1R7tnGzld85ww06vExloTUyRYX1ygPP9Z/export?format=pdf && curl -fsSL -o public/materiais/material-2.pdf https://docs.google.com/document/d/1_RS7-GsjyT22T6iynQw0HcvCvG_fg_-j/export?format=pdf"
+    "materiais": "curl -fsSL -o public/materiais/guia-pratico-neurodesenvolvimento-atencao-primaria.pdf https://docs.google.com/document/d/1R7tnGzld85ww06vExloTUyRYX1ygPP9Z/export?format=pdf && curl -fsSL -o public/materiais/projeto-terapeutico-singular.pdf https://docs.google.com/document/d/1_RS7-GsjyT22T6iynQw0HcvCvG_fg_-j/export?format=pdf"
   },
   "dependencies": {
     "html2canvas": "^1.4.1",
