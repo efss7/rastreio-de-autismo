@@ -326,8 +326,8 @@ const gerandoPDF = ref(false)
 const URL_PUBLICA = 'https://rastreio-de-autismo.vercel.app'
 
 const materiaisApoio = [
-  { titulo: 'Material de apoio 1', arquivo: '/materiais/material-1.pdf' },
-  { titulo: 'Material de apoio 2', arquivo: '/materiais/material-2.pdf' }
+  { titulo: 'Guia Prático para o Cuidado do Neurodesenvolvimento na Atenção Primária à Saúde', arquivo: '/materiais/guia-pratico-neurodesenvolvimento-atencao-primaria.pdf' },
+  { titulo: 'Projeto Terapêutico Singular', arquivo: '/materiais/projeto-terapeutico-singular.pdf' }
 ]
 
 // Computed
