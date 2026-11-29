@@ -693,6 +693,7 @@ const baixarPDF = async () => {
       yPos += 6
 
       const colWidth = (pageWidth - 2 * margin) / materiaisApoio.length
+      let maxLinhas = 1
       for (const [i, m] of materiaisApoio.entries()) {
         const url = URL_PUBLICA + m.arquivo
         const x = margin + i * colWidth
@@ -700,9 +701,12 @@ const baixarPDF = async () => {
         doc.setFontSize(8.5)
         doc.setFont('helvetica', 'normal')
         doc.setTextColor(azulSobrio.r, azulSobrio.g, azulSobrio.b)
-        doc.textWithLink(m.titulo, x, yPos + qrSize + 5, { url })
+        // quebra o título na largura da coluna para não sobrepor o vizinho
+        const linhas = doc.splitTextToSize(m.titulo, colWidth - 6)
+        linhas.forEach((l, j) => doc.textWithLink(l, x, yPos + qrSize + 5 + j * 4, { url }))
+        maxLinhas = Math.max(maxLinhas, linhas.length)
       }
-      yPos += qrSize + 14
+      yPos += qrSize + 10 + maxLinhas * 4
     }
 
     // Nota final
