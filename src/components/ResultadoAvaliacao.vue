@@ -74,6 +74,10 @@
                 <span class="text-sm text-gray-600">Responsável:</span>
                 <p class="font-semibold text-gray-900">{{ dadosPaciente.nomeResponsavel }}</p>
               </div>
+              <div v-if="dadosPaciente.vinculoResponsavel">
+                <span class="text-sm text-gray-600">Vínculo com a Criança:</span>
+                <p class="font-semibold text-gray-900">{{ dadosPaciente.vinculoResponsavel }}</p>
+              </div>
               <div>
                 <span class="text-sm text-gray-600">Data da Avaliação:</span>
                 <p class="font-semibold text-gray-900">{{ formatarData(dadosPaciente.dataAvaliacao) }}</p>
@@ -501,7 +505,10 @@ const baixarPDF = async () => {
     const infoPaciente = [
       ['Nome da Criança:', dadosPaciente.value.nomeCrianca],
       ['Data de Nascimento:', formatarData(dadosPaciente.value.dataNascimento)],
-      ['Nome da Mãe/Acompanhante:', dadosPaciente.value.nomeResponsavel],
+      ['Nome do Responsável:', dadosPaciente.value.nomeResponsavel],
+      ...(dadosPaciente.value.vinculoResponsavel?.trim()
+        ? [['Vínculo com a Criança:', dadosPaciente.value.vinculoResponsavel.trim()]]
+        : []),
       ['Data da Avaliação:', formatarData(dadosPaciente.value.dataAvaliacao)],
       ['E-mail do Profissional:', dadosPaciente.value.emailProfissional]
     ]
