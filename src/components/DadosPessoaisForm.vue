@@ -8,7 +8,7 @@
             Informações do Paciente
           </h2>
           <p class="text-gray-600 text-sm mt-1">
-            Todos os campos são obrigatórios
+            Campos marcados com * são obrigatórios
           </p>
         </div>
 
@@ -58,10 +58,10 @@
               </p>
             </div>
 
-            <!-- Nome da Mãe ou Acompanhante -->
+            <!-- Nome do Responsável -->
             <div>
               <label for="nomeResponsavel" class="label">
-                Nome da Mãe ou Acompanhante <span class="text-danger-600">*</span>
+                Nome do Responsável <span class="text-danger-600">*</span>
               </label>
               <input
                 id="nomeResponsavel"
@@ -76,6 +76,21 @@
               <p v-if="errors.nomeResponsavel" class="text-danger-600 text-sm mt-1">
                 {{ errors.nomeResponsavel }}
               </p>
+            </div>
+
+            <!-- Vínculo com a Criança (opcional) -->
+            <div>
+              <label for="vinculoResponsavel" class="label">
+                Vínculo com a Criança <span class="text-gray-500 text-xs font-normal">(opcional)</span>
+              </label>
+              <input
+                id="vinculoResponsavel"
+                v-model="formData.vinculoResponsavel"
+                type="text"
+                class="input"
+                maxlength="40"
+                placeholder="Ex.: mãe, pai, avó, tutor"
+              />
             </div>
 
             <!-- Data da Avaliação -->
@@ -178,6 +193,7 @@ const formData = ref({
   nomeCrianca: '',
   dataNascimento: '',
   nomeResponsavel: '',
+  vinculoResponsavel: '',
   dataAvaliacao: '',
   emailProfissional: ''
 })
@@ -314,6 +330,7 @@ const limparFormulario = () => {
     nomeCrianca: '',
     dataNascimento: '',
     nomeResponsavel: '',
+    vinculoResponsavel: '',
     dataAvaliacao: '',
     emailProfissional: ''
   }
