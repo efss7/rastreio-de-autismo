@@ -302,6 +302,27 @@
           </div>
         </div>
       </div>
+
+      <!-- Referências -->
+      <details class="mt-6 bg-white rounded-lg shadow-sm border border-gray-200 group">
+        <summary class="flex items-center justify-between gap-3 p-4 cursor-pointer select-none font-semibold text-gray-900">
+          <span>Referências</span>
+          <svg class="w-5 h-5 text-gray-500 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <ol class="px-4 pb-4 space-y-4 text-sm text-gray-600 list-decimal list-inside">
+          <li v-for="r in referencias" :key="r.titulo">
+            <span class="font-medium text-gray-900">{{ r.titulo }}</span>
+            <p class="mt-1 ml-5">
+              {{ r.citacao }}
+              <a v-if="r.doi" :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener noreferrer" class="text-primary-600 underline break-all">
+                DOI {{ r.doi }}
+              </a>
+            </p>
+          </li>
+        </ol>
+      </details>
     </div>
   </div>
 </template>
@@ -315,6 +336,34 @@ import QRCode from 'qrcode'
 
 const router = useRouter()
 const { perguntasMCHAT } = useMCHAT()
+
+// Referências exibidas na última página
+const referencias = [
+  {
+    titulo: 'Caderneta da Criança',
+    citacao: 'BRASIL. Ministério da Saúde. Caderneta da criança: passaporte da cidadania. 7. ed. rev. Brasília, DF: Ministério da Saúde, 2025.'
+  },
+  {
+    titulo: 'M-CHAT-R/F original em inglês — versão revisada com entrevista de seguimento',
+    citacao: 'ROBINS, Diana L. et al. Validation of the Modified Checklist for Autism in Toddlers, Revised With Follow-up (M-CHAT-R/F). Pediatrics, v. 133, n. 1, p. 37–45, 2014.',
+    doi: '10.1542/peds.2013-1813'
+  },
+  {
+    titulo: 'M-CHAT-R/F traduzido para o português brasileiro',
+    citacao: 'LOSAPIO, Mirella Fiuza et al. Tradução para o português e validação da escala Modified Checklist for Autism in Toddlers, Revised with Follow-Up para rastreamento precoce de transtorno do espectro do autismo. Revista Paulista de Pediatria, v. 41, e2021262, 2023.',
+    doi: '10.1590/1984-0462/2023/41/2021262'
+  },
+  {
+    titulo: 'Estudo sobre a entrevista de seguimento',
+    citacao: 'KLEINMAN, Jamie M. et al. The Modified Checklist for Autism in Toddlers: a follow-up study investigating the early detection of autism spectrum disorders. Journal of Autism and Developmental Disorders, v. 38, n. 5, p. 827–839, 2008.',
+    doi: '10.1007/s10803-007-0450-9'
+  },
+  {
+    titulo: 'Estudo sobre a informatização do M-CHAT-R/F',
+    citacao: 'CAMPBELL, Kathleen et al. Use of a Digital Modified Checklist for Autism in Toddlers – Revised with Follow-up to Improve Quality of Screening for Autism. The Journal of Pediatrics, v. 183, p. 133–139.e1, 2017.',
+    doi: '10.1016/j.jpeds.2017.01.021'
+  }
+]
 
 // Estado
 const dadosPaciente = ref({})
