@@ -362,6 +362,11 @@ const referencias = [
     titulo: 'Estudo sobre a informatização do M-CHAT-R/F',
     citacao: 'CAMPBELL, Kathleen et al. Use of a Digital Modified Checklist for Autism in Toddlers – Revised with Follow-up to Improve Quality of Screening for Autism. The Journal of Pediatrics, v. 183, p. 133–139.e1, 2017.',
     doi: '10.1016/j.jpeds.2017.01.021'
+  },
+  {
+    titulo: 'Estudo sobre a aplicação do M-CHAT/F com apoio de plataforma online',
+    citacao: 'STURNER, Raymond et al. Autism Screening With Online Decision Support by Primary Care Pediatricians Aided by M-CHAT/F. Pediatrics, v. 138, n. 3, e20153036, 2016.',
+    doi: '10.1542/peds.2015-3036'
   }
 ]
 
