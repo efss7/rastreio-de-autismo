@@ -4,7 +4,19 @@
     <div class="max-w-7xl mx-auto px-4 py-4">
       <div class="flex items-center justify-between">
         <!-- Logo/Spacer (esquerda) -->
-        <div class="w-10"></div>
+        <div class="w-10 flex items-center">
+          <router-link
+            to="/sobre"
+            class="p-2 rounded-lg transition-all duration-300 hover:scale-110"
+            :class="isDark ? 'bg-gray-700 hover:bg-gray-600 text-primary-400' : 'bg-primary-100 hover:bg-primary-200 text-primary-600'"
+            title="Sobre a ferramenta"
+            aria-label="Sobre a ferramenta"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </router-link>
+        </div>
         
         <!-- Título Central -->
         <div class="flex-1 flex justify-center">
@@ -79,7 +91,7 @@
     </div>
     
     <!-- Indicador de Progresso -->
-    <div class="max-w-7xl mx-auto px-4 py-4">
+    <div v-if="currentRoute !== 'Sobre'" class="max-w-7xl mx-auto px-4 py-4">
       <ProgressIndicator />
     </div>
   </header>
