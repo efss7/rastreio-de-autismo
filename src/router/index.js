@@ -40,6 +40,12 @@ const routes = [
     }
   },
   {
+    path: '/sobre',
+    name: 'Sobre',
+    component: () => import('../components/SobreFerramenta.vue'),
+    meta: { title: 'Sobre a ferramenta' }
+  },
+  {
     path: '/resultado',
     name: 'Resultado',
     component: () => import('../components/ResultadoAvaliacao.vue'),

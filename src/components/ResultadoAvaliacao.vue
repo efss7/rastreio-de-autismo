@@ -219,7 +219,11 @@
                 }">
                   <span class="text-white text-xs font-bold">{{ idx + 1 }}</span>
                 </div>
-                <p class="text-gray-800 leading-relaxed">{{ recomendacao }}</p>
+                <div v-if="recomendacao.titulo">
+                  <p class="font-bold text-danger-800">{{ recomendacao.titulo }}</p>
+                  <p class="text-gray-800 leading-relaxed mt-1">{{ recomendacao.texto }}</p>
+                </div>
+                <p v-else class="text-gray-800 leading-relaxed">{{ recomendacao }}</p>
               </div>
             </div>
           </div>
@@ -311,17 +315,16 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </summary>
-        <ol class="px-4 pb-4 space-y-4 text-sm text-gray-600 list-decimal list-inside">
-          <li v-for="r in referencias" :key="r.titulo">
-            <span class="font-medium text-gray-900">{{ r.titulo }}</span>
-            <p class="mt-1 ml-5">
-              {{ r.citacao }}
-              <a v-if="r.doi" :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener noreferrer" class="text-primary-600 underline break-all">
-                DOI {{ r.doi }}
-              </a>
-            </p>
+        <ul class="px-4 pb-4 space-y-4 text-sm text-gray-600">
+          <li v-for="r in referencias" :key="r.citacao">
+            <p>{{ r.citacao }}</p>
+            <ul class="mt-1 space-y-1">
+              <li v-for="l in r.links" :key="l.url">
+                <a :href="l.url" target="_blank" rel="noopener noreferrer" class="text-primary-600 underline break-all">{{ l.rotulo }}</a>
+              </li>
+            </ul>
           </li>
-        </ol>
+        </ul>
       </details>
     </div>
   </div>
@@ -333,42 +336,10 @@ import { useRouter } from 'vue-router'
 import { useMCHAT } from '../composables/useMCHAT'
 import jsPDF from 'jspdf'
 import QRCode from 'qrcode'
+import { referencias } from '../data/referencias'
 
 const router = useRouter()
 const { perguntasMCHAT } = useMCHAT()
-
-// Referências exibidas na última página
-const referencias = [
-  {
-    titulo: 'Caderneta da Criança',
-    citacao: 'BRASIL. Ministério da Saúde. Caderneta da criança: passaporte da cidadania. 7. ed. rev. Brasília, DF: Ministério da Saúde, 2025.'
-  },
-  {
-    titulo: 'M-CHAT-R/F original em inglês — versão revisada com entrevista de seguimento',
-    citacao: 'ROBINS, Diana L. et al. Validation of the Modified Checklist for Autism in Toddlers, Revised With Follow-up (M-CHAT-R/F). Pediatrics, v. 133, n. 1, p. 37–45, 2014.',
-    doi: '10.1542/peds.2013-1813'
-  },
-  {
-    titulo: 'M-CHAT-R/F traduzido para o português brasileiro',
-    citacao: 'LOSAPIO, Mirella Fiuza et al. Tradução para o português e validação da escala Modified Checklist for Autism in Toddlers, Revised with Follow-Up para rastreamento precoce de transtorno do espectro do autismo. Revista Paulista de Pediatria, v. 41, e2021262, 2023.',
-    doi: '10.1590/1984-0462/2023/41/2021262'
-  },
-  {
-    titulo: 'Estudo sobre a entrevista de seguimento',
-    citacao: 'KLEINMAN, Jamie M. et al. The Modified Checklist for Autism in Toddlers: a follow-up study investigating the early detection of autism spectrum disorders. Journal of Autism and Developmental Disorders, v. 38, n. 5, p. 827–839, 2008.',
-    doi: '10.1007/s10803-007-0450-9'
-  },
-  {
-    titulo: 'Estudo sobre a informatização do M-CHAT-R/F',
-    citacao: 'CAMPBELL, Kathleen et al. Use of a Digital Modified Checklist for Autism in Toddlers – Revised with Follow-up to Improve Quality of Screening for Autism. The Journal of Pediatrics, v. 183, p. 133–139.e1, 2017.',
-    doi: '10.1016/j.jpeds.2017.01.021'
-  },
-  {
-    titulo: 'Estudo sobre a aplicação do M-CHAT/F com apoio de plataforma online',
-    citacao: 'STURNER, Raymond et al. Autism Screening With Online Decision Support by Primary Care Pediatricians Aided by M-CHAT/F. Pediatrics, v. 138, n. 3, e20153036, 2016.',
-    doi: '10.1542/peds.2015-3036'
-  }
-]
 
 // Estado
 const dadosPaciente = ref({})
@@ -467,12 +438,12 @@ const recomendacoes = computed(() => {
       ]
     case 'ALTO':
       return [
-        'Encaminhar IMEDIATAMENTE para avaliação diagnóstica e terapêutica multidisciplinar.',
-        'Não aguardar para "ver se melhora", pois a intervenção precoce é crucial no TEA. Iniciar intervenção precoce o mais rápido possível.',
-        'É importante manter acompanhamento longitudinal e atenção aos marcos do desenvolvimento, que devem ser registrados na caderneta da criança. Procurar orientação especializada se surgirem novas preocupações.',
-        'Sugere-se a consulta do Guia Prático para o Cuidado do Neurodesenvolvimento na Atenção Primária à Saúde (material de apoio em PDF).',
-        'Sugere-se a utilização do modelo de Projeto Terapêutico Singular (PTS) – para Criança com Alto Risco para TEA (material de apoio em PDF).',
-        'Documentar todos os comportamentos observados para auxiliar na avaliação diagnóstica.'
+        { titulo: 'Encaminhamento para avaliação especializada', texto: 'Encaminhar prontamente para avaliação diagnóstica e terapêutica multiprofissional, conforme os fluxos da rede de atenção à saúde.' },
+        { titulo: 'Intervenção precoce', texto: 'Iniciar intervenções precoces de acordo com as necessidades identificadas, sem aguardar a confirmação diagnóstica. Evitar condutas expectantes que possam retardar o acesso ao cuidado.' },
+        { titulo: 'Acompanhamento longitudinal', texto: 'Manter o acompanhamento longitudinal da criança na APS, com vigilância dos marcos do desenvolvimento, registro na Caderneta da Criança e reavaliação periódica das necessidades de saúde.' },
+        { titulo: 'Guia Prático para o Cuidado do Neurodesenvolvimento', texto: 'Recomenda-se a consulta ao Guia Prático para o Cuidado do Neurodesenvolvimento na Atenção Primária à Saúde (material de apoio em PDF), a fim de subsidiar o manejo clínico, orientar as famílias e identificar estratégias de estimulação precoce que possam ser iniciadas no âmbito da APS, independentemente da confirmação diagnóstica.' },
+        { titulo: 'Projeto Terapêutico Singular (PTS)', texto: 'Recomenda-se a utilização do modelo de Projeto Terapêutico Singular (PTS) para crianças com alto risco para TEA (material de apoio em PDF), a fim de subsidiar o planejamento individualizado do cuidado, a definição de metas e intervenções, a corresponsabilização entre equipe de saúde e família e a articulação com os demais pontos da rede de atenção à saúde.' },
+        { titulo: 'Registro das informações clínicas', texto: 'Registrar no prontuário os sinais de alerta, os comportamentos observados, as preocupações relatadas pela família, os resultados do rastreio e as intervenções realizadas, de modo a subsidiar a avaliação diagnóstica e a continuidade do cuidado.' }
       ]
     default:
       return []
